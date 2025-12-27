@@ -1,6 +1,6 @@
 use anyhow::Result;
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 use validator::Validate;
 
@@ -31,7 +31,7 @@ pub async fn ui_klines(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Validate, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Validate, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// The request is similar to klines having the same parameters and response.
 /// uiKlines return modified kline data, optimized for presentation of candlestick charts.
@@ -67,7 +67,7 @@ pub struct UIKlinesRequest {
 /// 9: Taker buy base asset volume
 /// 10: Taker buy quote asset volume
 /// 11: Unused field. Ignore.
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct UIKlinesResponse(
     /// 0: Kline open time. Unix timestamp in milliseconds.

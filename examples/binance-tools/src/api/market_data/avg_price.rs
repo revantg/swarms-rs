@@ -1,6 +1,6 @@
 use anyhow::Result;
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 
 const API_URL: &str = "/api/v3/avgPrice";
@@ -18,14 +18,14 @@ pub async fn avg_price(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// Request current average price for a symbol.
 pub struct AvgPriceRequest {
     pub symbol: String,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AvgPriceResponse {
     /// Average price interval (in minutes)

@@ -1,6 +1,6 @@
 use anyhow::{Result, bail};
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 
 const API_URL: &str = "/api/v3/ticker/bookTicker";
@@ -22,7 +22,7 @@ pub async fn ticker_book_ticker(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// Request best price/qty on the order book for a symbol or symbols.
 ///
@@ -43,7 +43,7 @@ pub struct TickerBookTickerRequest {
     pub symbols: Option<Vec<String>>,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(untagged)]
 /// If symbol is provided, the response is a single object.
 /// If symbols is provided, the response is an array of objects.
@@ -52,7 +52,7 @@ pub enum TickerBookTickerResponse {
     List(Vec<TickerBookTickerData>),
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TickerBookTickerData {
     pub symbol: String,

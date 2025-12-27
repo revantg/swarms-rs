@@ -1,6 +1,6 @@
 use anyhow::{Result, bail};
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 
 const API_URL: &str = "/api/v3/ticker/tradingDay";
@@ -30,7 +30,7 @@ pub async fn ticker_trading_day(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// **Notes**:
 /// - Supported values for `timeZone`:
@@ -64,14 +64,14 @@ pub struct TickerTradingDayRequest {
     pub r#type: Option<TickerType>,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "UPPERCASE")]
 pub enum TickerType {
     Full,
     Mini,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(untagged)]
 /// If symbol is provided, the response is a single object.
 /// If symbols is provided, the response is an array of objects.
@@ -80,7 +80,7 @@ pub enum TickerTradingDayResponse {
     List(Vec<TickerTradingDayData>),
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TickerTradingDayData {
     /// Symbol Name

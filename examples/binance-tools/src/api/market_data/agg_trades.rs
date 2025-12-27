@@ -1,3 +1,4 @@
+use rmcp::schemars;
 use anyhow::Result;
 use reqwest::Client;
 use schemars::JsonSchema;
@@ -24,7 +25,7 @@ pub async fn agg_trades(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Validate, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Validate, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// The difference from trades is that the transactions of the same taker with multiple makers at the same time and the same price will be combined into one record.
 ///

@@ -1,6 +1,6 @@
 use anyhow::{Result, bail};
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 
 const API_URL: &str = "/api/v3/ticker/24hr";
@@ -26,7 +26,7 @@ pub async fn ticker_24hr(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// Please note that if the symbol parameter is not carried, data of all trading pairs will be returned. The data is not only huge, but also has a very high weight.
 pub struct Ticker24HrRequest {
@@ -54,14 +54,14 @@ pub struct Ticker24HrRequest {
     pub r#type: Option<Ticker24HrType>,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "UPPERCASE")]
 pub enum Ticker24HrType {
     Full,
     Mini,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(untagged)]
 /// If symbol is provided, the response is a single object.
 /// If symbols is provided, the response is an array of objects.
@@ -70,7 +70,7 @@ pub enum Ticker24HrResponse {
     List(Vec<Ticker24HrData>),
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Ticker24HrData {
     /// Symbol Name

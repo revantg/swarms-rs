@@ -1,6 +1,6 @@
 use anyhow::Result;
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 use validator::Validate;
 
@@ -28,7 +28,7 @@ pub async fn klines(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Validate, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Validate, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// The opening time of each K-line can be regarded as a unique ID.
 ///
@@ -54,7 +54,7 @@ pub struct KlinesRequest {
     pub limit: Option<i32>,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub enum KLineInterval {
     #[serde(rename = "1s")]
     OneSecond,
@@ -102,7 +102,7 @@ pub enum KLineInterval {
 /// 9: Taker buy base asset volume
 /// 10: Taker buy quote asset volume
 /// 11: Unused field, ignore.
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KlinesResponse(
     /// 0: Kline open time. Unix timestamp in milliseconds.

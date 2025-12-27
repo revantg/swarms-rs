@@ -1,6 +1,6 @@
 use anyhow::Result;
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 use validator::Validate;
 
@@ -24,7 +24,7 @@ pub async fn historical_trades(
     Ok(response.json().await?)
 }
 
-#[derive(Debug, Validate, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Validate, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct HistoricalTradesRequest {
     pub symbol: String,
@@ -34,7 +34,7 @@ pub struct HistoricalTradesRequest {
     pub from_id: Option<i64>,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct HistoricalTradesResponse {
     pub id: i64,

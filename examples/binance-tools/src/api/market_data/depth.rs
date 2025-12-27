@@ -1,6 +1,6 @@
 use anyhow::Result;
 use reqwest::Client;
-use schemars::JsonSchema;
+use rmcp::schemars;
 use serde::{Deserialize, Serialize};
 use validator::Validate;
 
@@ -26,14 +26,14 @@ pub async fn depth(
     Ok(response)
 }
 
-#[derive(Debug, Validate, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Validate, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct DepthRequest {
     pub symbol: String,
     #[validate(range(min = 1, max = 5000))]
     pub limit: Option<i32>,
 }
 
-#[derive(Debug, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 /// Depth information.
 /// # Example
